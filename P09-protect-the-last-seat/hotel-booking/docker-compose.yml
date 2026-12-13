@@ -1,0 +1,24 @@
+# The hotel booking app's database and cache. Start: docker compose up -d   Stop: docker compose down
+# This folder's own project name and host ports, so it can sit next to the other practices:
+# PostgreSQL on localhost:5439 and Redis on localhost:6390 (the slides use 5432 and 6379).
+name: asda-p09
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel       # for your laptop only
+    ports:
+      - "5439:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # runs once, on the first start
+      - hotel-data:/var/lib/postgresql                          # the data survives a restart
+
+  cache:
+    image: redis:8
+    ports:
+      - "6390:6379"                  # P08: copies of search answers, nothing that must survive
+
+volumes:
+  hotel-data:

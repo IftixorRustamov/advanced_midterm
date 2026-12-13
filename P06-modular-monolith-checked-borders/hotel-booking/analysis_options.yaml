@@ -1,0 +1,2 @@
+# Static analysis for the hotel booking app: the 'recommended' set of lints from package:lints.
+include: package:lints/recommended.yaml

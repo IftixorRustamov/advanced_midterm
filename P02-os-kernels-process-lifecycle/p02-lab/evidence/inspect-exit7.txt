@@ -1,0 +1,68 @@
+# P02 inspection (exit7) — observed on Darwin arm64, 27.2.1
+# started 2026-12-13T11:36:48+0500; command: dart run bin/parent.dart --busy-seconds 4
+# ps columns: STAT R=running/runnable S=sleeping(<20s) +=foreground; TIME=CPU time; RSS,VSZ in KiB
+
+## Sample 1 at 11:36:51 — child busy calculating (expected: running)
+$ ps -o pid,ppid,stat,time,%cpu,rss,vsz,comm -p 25274,25194
+  PID  PPID STAT      TIME  %CPU    RSS      VSZ COMM
+25194 25185 S      0:00.85   0.1 126912 489053424 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25274 25194 R      0:01.92 100.8 139344 489053232 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+
+## Process tree (walk PPID upwards from the child)
+25274 25194 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25194 25185 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25185 25184 sh
+25184 20192 /bin/zsh
+(ancestor processes above the shell omitted)
+
+## Full command lines
+$ ps -o pid,args -p 25194,25274
+  PID ARGS
+25194 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart bin/parent.dart --busy-seconds 4
+25274 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/bin/child.dart --busy-seconds 4
+
+## Sample 2 at 11:36:56 — child at the Enter prompt (expected: blocked)
+$ ps -o pid,ppid,stat,time,%cpu,rss,vsz,comm -p 25274,25194
+  PID  PPID STAT      TIME  %CPU    RSS      VSZ COMM
+25194 25185 S      0:00.85   0.0  40576 489048608 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25274 25194 S      0:04.87   0.0  40832 489048928 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+
+## Threads (Dart VM is multithreaded): ps -M -p <pid> | count
+child  25274 threads: 7
+parent 25194 threads: 7
+$ ps -M -p 25274
+USER   PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+ymvy 25274   ??    0.0 S    46T   0:00.01   0:00.02 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/bin/child.dart --busy-seconds 4
+     25274         0.0 S    31T   0:00.00   0:00.00 
+     25274         0.0 S    31T   0:00.00   0:00.01 
+     25274         0.0 S    31T   0:00.00   0:00.00 
+     25274         0.0 S    31T   0:00.07   0:00.48 
+     25274         0.0 S    31T   0:00.01   0:00.11 
+     25274         0.0 S    31T   0:00.01   0:03.99 
+
+## Standard streams of the child (file descriptors 0,1,2)
+$ lsof -a -p 25274 -d 0,1,2
+COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF      NODE NAME
+dartvm  25274 ymvy    0r  FIFO             0t0 163168575 /private/var/folders/h6/r2dvvwsn5xv7r8y9306w76q80000gn/T/tmp.ZSR3M9cjYa/stdin
+dartvm  25274 ymvy    1w   REG   1,18      788 163168577 /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/evidence/run-exit7.log
+dartvm  25274 ymvy    2w   REG   1,18      788 163168577 /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/evidence/run-exit7.log
+
+## After Enter at 11:36:57
+$ ps -o pid,stat -p 25274   (child should be gone: terminated and reaped)
+  PID STAT
+(no such process — exited and reaped)
+
+## output/child-result.txt
+# P02 synthetic lab values (Dart port). Not a booking; typed input is not stored.
+run_at=2026-12-13T11:36:56.837193
+child_pid=25274
+parent_pid=25194
+platform=macos
+os_version=Version 27.2.1 (Build 26B131)
+cpu_count=8
+runtime=dart 3.13.5
+executable=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart
+calculation=sum_of_squares(1..1000000)
+calculation_result=333333833333500000
+busy_seconds=4
+requested_exit_code=7

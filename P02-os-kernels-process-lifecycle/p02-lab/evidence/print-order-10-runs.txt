@@ -1,0 +1,12 @@
+# 10 runs of: echo | dart run bin/parent.dart  (Enter already available; P02_OUTPUT_DIR=scratch)
+# per run: order of the first 'child started' parent line vs the child's first line, and the exit code line
+run 1: first of the two = parent 11:37:27.714 ; Child exit code: 7
+run 2: first of the two = parent 11:37:29.333 ; Child exit code: 7
+run 3: first of the two = parent 11:37:31.059 ; Child exit code: 7
+run 4: first of the two = parent 11:37:32.729 ; Child exit code: 7
+run 5: first of the two = parent 11:37:34.381 ; Child exit code: 7
+run 6: first of the two = parent 11:37:36.115 ; Child exit code: 7
+run 7: first of the two = parent 11:37:37.734 ; Child exit code: 7
+run 8: first of the two = parent 11:37:39.411 ; Child exit code: 7
+run 9: first of the two = parent 11:37:41.861 ; Child exit code: 7
+run 10: first of the two = parent 11:37:43.591 ; Child exit code: 7

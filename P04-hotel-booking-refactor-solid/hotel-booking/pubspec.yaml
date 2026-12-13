@@ -1,0 +1,13 @@
+name: hotel_booking
+description: P04 hotel booking app - the P03 app split into libraries, with its store and sender behind interfaces.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.5
+
+# No runtime packages are needed; package:test is only for `dart test`.
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.34.0

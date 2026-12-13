@@ -1,0 +1,13 @@
+# P02 synthetic lab values (Dart port). Not a booking; typed input is not stored.
+run_at=2026-12-13T11:36:56.837193
+child_pid=25274
+parent_pid=25194
+platform=macos
+os_version=Version 27.2.1 (Build 26B131)
+cpu_count=8
+runtime=dart 3.13.5
+executable=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart
+calculation=sum_of_squares(1..1000000)
+calculation_result=333333833333500000
+busy_seconds=4
+requested_exit_code=7

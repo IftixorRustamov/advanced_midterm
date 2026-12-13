@@ -1,0 +1,7 @@
+# Static analysis for the P03 hotel booking app.
+# Enables the 'recommended' lints from package:lints (dart create default).
+include: package:lints/recommended.yaml
+
+# The course slides are written with 100-character lines; keep `dart format` in step with them.
+formatter:
+  page_width: 100

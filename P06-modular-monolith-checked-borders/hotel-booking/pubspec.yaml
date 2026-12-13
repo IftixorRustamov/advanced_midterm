@@ -1,0 +1,13 @@
+name: hotel_booking
+description: Hotel booking app after P06 - a modular monolith with four modules (Rooms, Reservations, Payments, Notifications) and checked borders.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.5
+
+# No runtime packages. package:test runs the characterization tests (P04).
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

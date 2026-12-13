@@ -1,0 +1,12 @@
+name: hotel_booking
+description: P03 hotel booking app, version 1 - one file, reservations kept in memory.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.5
+
+# No runtime packages are needed in P03.
+
+dev_dependencies:
+  lints: ^6.0.0

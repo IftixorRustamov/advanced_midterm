@@ -1,0 +1,14 @@
+# pubspec.yaml
+name: hotel_booking
+description: P10 · Hotel booking - the confirmation email taken out of the request, onto a bounded queue.
+publish_to: none
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  test: ^1.25.0
+dependencies:
+  postgres: 3.5.20
+  redis: 4.1.0
+  shelf: 1.4.3
+  shelf_router: 1.1.5

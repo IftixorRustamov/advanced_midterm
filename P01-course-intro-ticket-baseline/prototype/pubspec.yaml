@@ -1,0 +1,14 @@
+name: ticket_prototype
+description: >-
+  P01 illustrative prototype (NOT part of the code-free workshop). Models only
+  the P01 baseline rules: 20 unnumbered tickets per concert, one ticket per
+  customer, no payment.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

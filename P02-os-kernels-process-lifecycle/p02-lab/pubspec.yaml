@@ -1,0 +1,14 @@
+name: p02_lab
+description: >-
+  P02 OS lab, Dart port of the course's Python lab (parent.py / child.py /
+  fork_exec_wait.py): start a child process, inspect it while it is blocked,
+  wait for its exit code, save synthetic lab values.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

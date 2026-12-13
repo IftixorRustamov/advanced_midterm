@@ -1,0 +1,10 @@
+[parent 25930 11:37:12.742] started: pid=25930 ppid=25921 platform=macos
+[parent 25930 11:37:12.747] starting child: /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/bin/child.dart --busy-seconds 1
+[parent 25930 11:37:12.767] child started: child pid=25975. Parent now waits for the child to exit (blocked, not using CPU).
+[child  25975 11:37:13.370] started: pid=25975 ppid=25930 platform=macos dart=3.13.5
+[child  25975 11:37:14.378] calculation done: sum_of_squares(1..1000000)=333333833333500000 (rounds=1072, 1000 ms)
+[child  25975 11:37:14.378] waiting for Enter -> blocked on stdin. Inspect me from another terminal:
+[child  25975 11:37:14.378]   ps -o pid,ppid,stat,time,rss,vsz,comm -p 25975
+[child  25975 11:37:16.586] wrote /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/output/child-result.txt; exiting with code 0
+[parent 25930 11:37:16.592] wait finished: child 25975 has terminated
+Child exit code: 0

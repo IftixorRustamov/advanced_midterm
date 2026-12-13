@@ -1,0 +1,7 @@
+# 2026-12-13, macOS 27.2.1 arm64, Dart 3.13.5 — command: dart run bin/fork_exec_wait.dart
+[parent 26631] calling fork()
+[parent 26631] fork() returned 26658 -> that is the child PID
+[parent 26631] calling waitpid(26658) -> parent blocks until the child exits
+[child  before exec] fork() returned 0 -> I am the child; calling execv(/bin/sh)
+[child  after exec] now running /bin/sh: pid=26658 ppid=26631
+[parent 26631] waitpid returned pid=26658, exited normally=true, exit status=7 (child reaped, no zombie left)

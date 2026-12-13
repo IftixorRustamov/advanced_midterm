@@ -1,0 +1,10 @@
+# Dart build/cache output
+.dart_tool/
+build/
+.packages
+# Course slide text copied from the lesson site (reference only, not ours to publish)
+.lesson-briefs/
+# macOS
+.DS_Store
+# Files the programs write when they run
+P01-course-intro-ticket-baseline/prototype/output/

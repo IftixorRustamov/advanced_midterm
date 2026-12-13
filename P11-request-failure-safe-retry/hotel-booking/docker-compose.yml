@@ -1,0 +1,29 @@
+# The hotel booking app's database and cache. Start: docker compose up -d   Stop: docker compose down
+# Midterm folder: compose project asda-p11, host ports 5441 (PostgreSQL) and 6392 (Redis), so this
+# folder can run next to the other practice folders. The app finds them through HOTEL_DB_PORT and
+# HOTEL_REDIS_PORT (see README.md).
+name: asda-p11
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel       # for your laptop only
+    ports:
+      - "5441:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # runs once, on the first start
+      - hotel-data:/var/lib/postgresql                          # the data survives a restart
+    healthcheck:
+      test: pg_isready -U hotel -d hotel
+      interval: 1s
+      retries: 60
+
+  cache:
+    image: redis:8
+    ports:
+      - "6392:6379"                  # P08: copies of search answers, nothing that must survive
+
+volumes:
+  hotel-data:

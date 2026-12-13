@@ -1,0 +1,72 @@
+# P02 inspection (exit0) — observed on Darwin arm64, 27.2.1
+# started 2026-12-13T11:37:11+0500; command: dart run bin/parent.dart --busy-seconds 1
+# ps columns: STAT R=running/runnable S=sleeping(<20s) +=foreground; TIME=CPU time; RSS,VSZ in KiB
+
+## Sample 1 at 11:37:14 — child busy calculating (expected: running)
+$ ps -o pid,ppid,stat,time,%cpu,rss,vsz,comm -p 25975,25930
+  PID  PPID STAT      TIME  %CPU    RSS      VSZ COMM
+25930 25921 S      0:00.83   0.1 139584 489052800 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25975 25930 S      0:01.79  91.2 140368 489052000 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+
+## Process tree (walk PPID upwards from the child)
+25975 25930 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25930 25921 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25921 25915 sh
+25915 20192 /bin/zsh
+(ancestor processes above the shell omitted)
+
+## Full command lines
+$ ps -o pid,args -p 25930,25975
+  PID ARGS
+25930 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart bin/parent.dart --busy-seconds 1
+25975 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/bin/child.dart --busy-seconds 1
+
+## Sample 2 at 11:37:16 — child at the Enter prompt (expected: blocked)
+$ ps -o pid,ppid,stat,time,%cpu,rss,vsz,comm -p 25975,25930
+  PID  PPID STAT      TIME  %CPU    RSS      VSZ COMM
+25930 25921 S      0:00.83   0.0 139584 489052800 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+25975 25930 S      0:01.79   0.0 140352 489052000 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm
+
+## Threads (Dart VM is multithreaded): ps -M -p <pid> | count
+child  25975 threads: 11
+parent 25930 threads: 12
+$ ps -M -p 25975
+USER   PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+ymvy 25975   ??    0.0 S    46T   0:00.01   0:00.02 /Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart --executable_name=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/bin/child.dart --busy-seconds 1
+     25975         0.0 S    31T   0:00.00   0:00.00 
+     25975         0.0 S    31T   0:00.01   0:00.12 
+     25975         0.0 S    46T   0:00.00   0:00.00 
+     25975         0.0 S    31T   0:00.00   0:00.01 
+     25975         0.0 S    37T   0:00.00   0:00.00 
+     25975         0.0 S    31T   0:00.06   0:00.43 
+     25975         0.0 S    31T   0:00.01   0:00.10 
+     25975         0.0 S    31T   0:00.00   0:00.00 
+     25975         0.0 S    31T   0:00.00   0:00.00 
+     25975         0.0 S    31T   0:00.00   0:01.01 
+
+## Standard streams of the child (file descriptors 0,1,2)
+$ lsof -a -p 25975 -d 0,1,2
+COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF      NODE NAME
+dartvm  25975 ymvy    0r  FIFO             0t0 163168723 /private/var/folders/h6/r2dvvwsn5xv7r8y9306w76q80000gn/T/tmp.L795iDcKMw/stdin
+dartvm  25975 ymvy    1w   REG   1,18      788 163168725 /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/evidence/run-exit0.log
+dartvm  25975 ymvy    2w   REG   1,18      788 163168725 /Users/ymvy/Documents/asda-midterm/P02-os-kernels-process-lifecycle/p02-lab/evidence/run-exit0.log
+
+## After Enter at 11:37:16
+$ ps -o pid,stat -p 25975   (child should be gone: terminated and reaped)
+  PID STAT
+(no such process — exited and reaped)
+
+## output/child-result.txt
+# P02 synthetic lab values (Dart port). Not a booking; typed input is not stored.
+run_at=2026-12-13T11:37:16.584086
+child_pid=25975
+parent_pid=25930
+platform=macos
+os_version=Version 27.2.1 (Build 26B131)
+cpu_count=8
+runtime=dart 3.13.5
+executable=/Users/ymvy/development/flutter/bin/cache/dart-sdk/bin/dart
+calculation=sum_of_squares(1..1000000)
+calculation_result=333333833333500000
+busy_seconds=1
+requested_exit_code=0

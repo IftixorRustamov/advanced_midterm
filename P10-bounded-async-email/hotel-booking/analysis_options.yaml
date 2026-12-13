@@ -1,0 +1,6 @@
+# analysis_options.yaml
+# The project needs no lint package: the analyzer's own checks, made a little stricter.
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true

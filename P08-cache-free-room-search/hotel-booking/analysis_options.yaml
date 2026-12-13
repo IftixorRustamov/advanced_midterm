@@ -1,0 +1,5 @@
+# analysis_options.yaml: the analyzer settings for `dart analyze` (project file since P03).
+# The pubspec has no lints package on purpose, so the SDK's default checks apply.
+analyzer:
+  exclude:
+    - .dart_tool/**
